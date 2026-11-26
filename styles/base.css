@@ -7,6 +7,21 @@
 body{
     background-color: #F5F5F5;
     margin: 0;
+    background-image: url(../images/plufow-le-studio-loq_SHCuEyg-unsplash.jpg);
+    background-position:  0% 50%;
+    animation: bgmove 40s linear infinite;
+    background-size: auto 130%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+@keyframes bgmove{
+    from{
+        background-position: 0% 50%;
+    }
+    to{
+        background-position: 100% 50%;
+    }
 }
 nav{
     background-color: white;
@@ -121,7 +136,8 @@ main >h2{
 .discount img{
     width: 100%;
     max-width: 200px;
-    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
     border-radius: 5px;
 }
 
