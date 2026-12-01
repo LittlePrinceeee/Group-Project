@@ -116,6 +116,19 @@ main >h2{
     color: white;
 }
 
+/*Maja added product-box, 
+a product that does NOT have a discount*/
+.product-box{
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    width: 90%;
+    max-width: 1600px;
+    gap: 16px 10% ;
+    margin-bottom: 20px;
+}
+
 .discount-box{
     
     margin: 0 auto;
@@ -128,12 +141,12 @@ main >h2{
     margin-bottom: 20px;
 }
 
-.discount{
+.discount, .product{
     width: 100%;
     max-width: 200px;
     
 }
-.discount img{
+.discount img, .product img{
     width: 100%;
     max-width: 200px;
     aspect-ratio: 4/3;
@@ -141,11 +154,11 @@ main >h2{
     border-radius: 5px;
 }
 
-.discount div{
+.discount div, .product div{
     background-color: white;
     padding: 8px;
 }
-.discount .price{
+.discount .price, .product .price{
     font-size: 24px;
     font-weight: bold;
 }
@@ -156,7 +169,7 @@ main >h2{
     text-decoration: line-through;
 }
 
-.discount button{
+.discount button, .product button{
     background-color: #D4A017;
     border: none;
     color: #1B2A41;
@@ -164,13 +177,13 @@ main >h2{
     border-radius: 5px;
 }
 
-.discount button:hover{
+.discount button:hover, .product button:hover{
     background-color: #1B2A41;
     color: #D4A017;
     cursor: pointer;
 }
 
-.discount .id, .discount .quantity{
+.discount .id, .discount .quantity, .product .id, .product .quantity{
     font-size: 12px;
     color: #1B2A41;
 }
@@ -189,7 +202,7 @@ footer{
         margin-right: 15px;
     }
     
-    .discount-box{
+    .discount-box, .product-box{
         grid-template-columns: repeat(3, 1fr);
     }
 }
@@ -199,7 +212,7 @@ footer{
     nav p:first-of-type{
         display: block;
     }
-    .discount-box{
+    .discount-box, .product-box{
         grid-template-columns: repeat(4, 1fr);
     }
     main>h2{

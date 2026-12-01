@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinlanda</title>
+    <link rel="stylesheet" href="../styles/base.css">
+    <script src="../script.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <img src="../favicon/android-chrome-192x192.png">
+            <p>Vinlanda</p>
+            <ul>
+                <li><a href="../index.php">Sales</a></li>
+                <li><a href="product.php">Product</a></li>
+                <li><a href="inventory.php">Inventory</a></li>
+                <li><a href="documentation.html">How to Use Our Site</a></li>
+            </ul>
+            <p class="userCart">Your cart: 0</p>
+        </nav>
+
+        
+    </header>
+    <main>
+        <?php include __DIR__ . '/add.php';
+            renderInstockProductDisplays($pdo);
+        ?>
+    </main>
+    <footer>
+        <h2>Vinlanda</h2>
+        <p>Strong Computer. Strong Discount</p>
+        <p>&copy; 2026 Vinlanda. All rights reserved.</p>
+    </footer>
+</body>
+</html>

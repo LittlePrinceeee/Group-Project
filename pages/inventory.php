@@ -15,9 +15,9 @@
             <img src="../favicon/android-chrome-192x192.png">
             <p>Vinlanda</p>
             <ul>
-                <li><a href="../index.html">Sales</a></li>
-                <li><a href="product.html">Product</a></li>
-                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="../index.php">Sales</a></li>
+                <li><a href="product.php">Product</a></li>
+                <li><a href="inventory.php">Inventory</a></li>
                 <li><a href="documentation.html">How to Use Our Site</a></li>
             </ul>
         </nav>
@@ -26,8 +26,8 @@
     <main>
         <h1>Inventory</h1>
         <!-- add PHP action -->
-        <form method="post" action="">
-            <fieldest>
+        <form method="post" action="add.php">
+            <fieldset>
                 <legend>Add an Product</legend>
                 <label>Product Name
                     <input type="text" name="name" required>
@@ -42,7 +42,7 @@
                 </label>
 
                 <label>Price per unit
-                    <input type="number" min="0" name="quantity" required>
+                    <input type="number" min="0" name="price" step="0.01" required>
                 </label>
 
                 <fieldset>
@@ -59,7 +59,7 @@
                         <input type="text" name="source">
                     </label>
                 </fieldset>
-            </fieldest>
+            </fieldset>
 
             <fieldset>
                 <legend>Add Discount</legend>
