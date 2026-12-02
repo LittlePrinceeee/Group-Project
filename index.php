@@ -14,8 +14,10 @@
 <body>
     <header>
         <nav>
+            <img src="images/menu.svg" class="hamburger">
             <img src="favicon/android-chrome-192x192.png">
             <p>Vinlanda</p> 
+            
             <ul>
                 <li><a href="index.php">Sales</a></li>
                 <li><a href="pages/product.php">Product</a></li>
@@ -23,7 +25,10 @@
                 <li><a href="pages/documentation.html">How to Use Our Site</a></li>
             </ul>
 
-            <p class="userCart">Your Cart: 0</p>
+            <div class="cartArea">
+                <p class="userCart">Your Cart: 0</p>
+                <button class="reset">Reset</button>
+            </div>
         </nav>
     </header>
     <main>
@@ -36,7 +41,10 @@
                 <p>Computer materials at discounted prices. After 15th December, price go back</p>
         
             </div>
+
+            
         </div>
+      
 
         <h2>Today's Discount</h2>
 
@@ -131,5 +139,5 @@ https://unsplash.com/photos/sodimm-ram-stick-nuc3NFB_6po
 https://unsplash.com/photos/a-black-and-white-keyboard-with-red-keys-p5rgceFiOH0
 https://unsplash.com/photos/black-logitech-corded-mouse-xo-MJALGPrI
 
-
+https://lucide.dev/icons/menu
 -->

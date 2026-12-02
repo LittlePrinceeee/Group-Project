@@ -12,6 +12,7 @@
 <body>
     <header>
         <nav>
+            <img src="../images/menu.svg" class="hamburger">
             <img src="../favicon/android-chrome-192x192.png">
             <p>Vinlanda</p>
             <ul>
@@ -31,18 +32,22 @@
                 <legend>Add an Product</legend>
                 <label>Product Name
                     <input type="text" name="name" required>
+                    <div class="error-message" id="nameError"></div>    
                 </label>
 
                 <label>ID
                     <input type="text" name="id" required>
+                    <div class="error-message" id="idError"></div>
                 </label>
 
                 <label>Quantity
                     <input type="number" min="0" step="1" name="quantity" required>
+                    <div class="error-message" id="quantityError"></div>
                 </label>
 
                 <label>Price per unit
                     <input type="number" min="0" name="price" step="0.01" required>
+                    <div class="error-message" id="priceError"></div>
                 </label>
 
                 <fieldset>

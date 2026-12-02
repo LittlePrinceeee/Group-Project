@@ -10,6 +10,7 @@
 <body>
     <header>
         <nav>
+            <img src="../images/menu.svg" class="hamburger">
             <img src="../favicon/android-chrome-192x192.png">
             <p>Vinlanda</p>
             <ul>
@@ -18,7 +19,10 @@
                 <li><a href="inventory.php">Inventory</a></li>
                 <li><a href="documentation.html">How to Use Our Site</a></li>
             </ul>
-            <p class="userCart">Your cart: 0</p>
+            <div class="cartArea">
+                <p class="userCart">Your Cart: 0</p>
+                <button class="reset">Reset</button>
+            </div>
         </nav>
 
         

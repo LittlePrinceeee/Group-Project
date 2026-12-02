@@ -30,6 +30,12 @@ nav{
     flex-direction: row;
     align-items: center;
     width: 100%;
+    position: relative;
+}
+
+.hamburger{
+    height: 50px;
+    width: auto;
 }
 
 nav img{
@@ -41,7 +47,7 @@ nav p{
     font-weight: bold;
     font-size: 22px;
 }
-nav p:first-of-type{
+nav >p{
     display: none;
 }
 nav ul ~ p{
@@ -50,14 +56,22 @@ nav ul ~ p{
 }
 nav ul{
     display: flex;
+    flex-direction: column;
     gap: 30px;
-    justify-content: space-around;
+    position: absolute;
     padding:0;
+    top: 100px;
+    left: 0;
+    background-color: white;
+}
+nav ul.open li {
+    display: block;
+    padding: 10px;
 }
 nav ul li{
     
     list-style-type: none;
-    display: inline-block;
+    display: none;
 }
 nav ul li a{
     text-decoration: none;
@@ -65,6 +79,8 @@ nav ul li a{
     font-size:25px;
     font-weight: 500;
 }
+
+
 
 nav p{
     color: #1B2A41;
@@ -92,7 +108,7 @@ main >h2{
     max-width: 1400px;
 }
 #sale-box img {
-    width:300px;
+    width:220px;
     height: auto;
     border-radius: 10px;
     object-fit: cover;
@@ -114,6 +130,23 @@ main >h2{
 
 #sale-box p{
     color: white;
+}
+
+.cartArea{
+    text-align: right;
+    margin-left: auto;
+    margin-right: 15px;
+}
+
+.reset{
+    background-color: #1B2A41;
+    color:white;
+    align-self: flex-start;
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    display: inline-block;
 }
 
 /*Maja added product-box, 
@@ -197,14 +230,24 @@ footer{
 }
 
 @media(min-width: 768px){
-
+    .hamburger{
+        display: none;
+    }
     nav p{
         margin-right: 15px;
+    }
+    nav ul{
+        position: static;
+        flex-direction: row;
+    }
+    nav ul li{
+        display: block;
     }
     
     .discount-box, .product-box{
         grid-template-columns: repeat(3, 1fr);
     }
+   
 }
 
 @media(min-width: 1024px){
