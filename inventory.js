@@ -30,6 +30,13 @@ document.addEventListener('DOMContentLoaded', function(){
 
 });
 
+function toggleError( inputEl){
+    let spanEl = inputEl.previousSibling;
+    if(spanEl.nodeName === "SPAN"){
+        spanEl.classList.toggle("hidden");
+    }
+}
+
 /* validation: if name empty, no submission allowed, show message */
 function productNameValidation(event){
     let userChosenName = event.target.value;
@@ -43,10 +50,13 @@ function productNameValidation(event){
 
 function productIDValidator(event){
     let userChosenID = event.target.value;
-    /*regular expression for matching a-zA-Z1-0, NO SPACES */
-    if(/*regex*/ && userChosenID.length >= 4 && userChosenID.length <= 8){
-        
+
+    /* \w is a regular expression for matching a-zA-Z1-0, spaces allowed but need a digit with it*/
+    let pattern = /[a-zA-Z0-9]+[a-zA-Z0-9 ]*/;
+    if(pattern.test(userChosenID) && userChosenID.length >= 4 && userChosenID.length <= 8){
+        /*correct name value, do nothing */
     }else{
+        toggleError(event.target);
         /*display error */
         /*ID must be a unique set of 4-8 digits. 
         Can include letters and numbers. 
@@ -54,13 +64,6 @@ function productIDValidator(event){
         (required) */
     }
 };
-
-function toggleError( inputEl){
-    let spanEl = inputEl.previousSibling;
-    if(spanEl.nodeName === "SPAN"){
-        spanEl.classList.toggle("hidden");
-    }
-}
 
 function productQuantityValidator(event){
     let userInput = event.target.input;
