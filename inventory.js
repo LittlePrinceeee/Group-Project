@@ -30,9 +30,17 @@ document.addEventListener('DOMContentLoaded', function(){
 
 });
 
+function toggleError( inputEl){
+    let spanEl = inputEl.previousSibling;
+    if(spanEl.nodeName === "SPAN"){
+        spanEl.classList.toggle("hidden");
+    }
+}
+
 /* validation: if name empty, no submission allowed, show message */
 function productNameValidation(event){
     let userChosenName = event.target.value;
+    let pattern = /[a-zA-Z0-9]+[a-zA-Z0-9 ]*/;
     if(/*Not null, not empty string, not only spaces */){
 
     }else{
@@ -43,10 +51,13 @@ function productNameValidation(event){
 
 function productIDValidator(event){
     let userChosenID = event.target.value;
-    /*regular expression for matching a-zA-Z1-0, NO SPACES */
-    if(/*regex*/ && userChosenID.length >= 4 && userChosenID.length <= 8){
-        
+
+    /* \w is a regular expression for matching a-zA-Z1-0, no spaces*/
+    let pattern = /[a-zA-Z0-9]{4,8}/;
+    if(pattern.test(userChosenID) && userChosenID.length >= 4 && userChosenID.length <= 8){
+        /*correct name value, do nothing */
     }else{
+        toggleError(event.target);
         /*display error */
         /*ID must be a unique set of 4-8 digits. 
         Can include letters and numbers. 
@@ -58,15 +69,14 @@ function productIDValidator(event){
 function productQuantityValidator(event){
     let userInput = event.target.input;
     if(isNaN(userInput) || ( (isNaN(userInput)== false) && userInput <= 0)){
-        /*display error. Quantity must be a number greater than 0 */
+        toggleError(event.target);
     }
 };
 
 function productPriceValidator(event){
     let uprice = event.target.input;
-    /*if not a number, OR is a number less than or equal to zero */
     if(isNaN(uprice) || ( !isNaN(uprice) && uprice <= 0)){
-        /*error message, price must be a number greater than 0 */
+        toggleError(event.target);
     }
 };
 
@@ -81,6 +91,6 @@ function discountValidator(event){
     /*if notNumber true, user's input is NOT a number */
     /*if notNumber is false, user's input is a number */
     if(notNumber || (!notNumber && (upercentage <= 0 || upercentage >= 100) )){
-        /*display error message. Percentage must be a number between 0 and 100. */
+        toggleError(event.target);
     }
 }

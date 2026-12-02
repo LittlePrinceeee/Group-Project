@@ -33,20 +33,28 @@ button:hover{
 }
 
 span .required{
+    display: inline-block;
     color: rgb(164, 26, 26);
     font-size:smaller;
 }
 
 span .error-message{
+    display: inline-block;
     color: rgb(177, 70, 20);
     font-size:smaller;
 }
 
 span .short-description{
+    display: inline-block;
     color: grey;
     font-size:smaller;
 
 }
+
+span .hidden{
+    display: none;
+}
+
 @media(min-width: 768px){
     form{
         width: 50%;

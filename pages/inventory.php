@@ -54,14 +54,14 @@
                 <fieldset>
                     <legend>Product Image</legend>
                 
-                    <label>Image Path <span class="short-description">| The path for the img file ex:'images/photo.jpg'</span>
+                    <label>Image Path <span class="short-description">| The path for the img file ex:'images/photo.jpg' (optional)</span>
                     <input type="text" id="upath" name="path">
                     </label>
                     <label>
-                        Image description <span class="short-description">| A short description of the image. Will display as alternative text if the image does not load.</span>
+                        Image description <span class="short-description">| A short description of the image. Will display as alternative text if the image does not load. (optional)</span>
                         <input type="text" id="ualt" name="alt">
                     </label>
-                    <label>Image source <span class="short-description">| A link or citation for where the image came from, or who created it</span>
+                    <label>Image source <span class="short-description">| A link or citation for where the image came from, or who created it. (optional)</span>
                         <input type="text" id="usource" name="source">
                     </label>
                 </fieldset>
