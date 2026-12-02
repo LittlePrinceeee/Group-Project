@@ -59,6 +59,10 @@ function productQuantityValidator(event){
     let userInput = event.target.input;
     if(isNaN(userInput) || ( (isNaN(userInput)== false) && userInput <= 0)){
         /*display error. Quantity must be a number greater than 0 */
+        let spanEl = event.target.previousSibling;
+        if(spanEl.nodeName === "SPAN"){
+            spanEl.classList.toggle("hidden");
+        }
     }
 };
 
