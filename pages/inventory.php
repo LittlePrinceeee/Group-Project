@@ -8,11 +8,11 @@
     <link rel="stylesheet" href="../styles/base.css">
     <link rel="stylesheet" href="../styles/inventory.css">  
     <script src="../script.js" defer></script>
+    <script src="../inventory.js" defer></script>
 </head>
 <body>
     <header>
         <nav>
-            <img src="../images/menu.svg" class="hamburger">
             <img src="../favicon/android-chrome-192x192.png">
             <p>Vinlanda</p>
             <ul>
@@ -30,38 +30,34 @@
         <form method="post" action="add.php">
             <fieldset>
                 <legend>Add an Product</legend>
-                <label>Product Name
-                    <input type="text" name="name" required>
-                    <div class="error-message" id="nameError"></div>    
+                <label>Product Name  <span class="required">required</span> <span class="error-message">* empty</span>
+                    <input type="text" id="uname" name="name" required>
                 </label>
 
-                <label>ID
-                    <input type="text" name="id" required>
-                    <div class="error-message" id="idError"></div>
+                <label>ID <span class="required">required</span> <span class="error-message">* must be a unique set of 4-8 digits. Can include letters and numbers. No special characters. No spaces.</span>
+                    <input type="text" id="uid" name="id" required>
                 </label>
 
-                <label>Quantity
-                    <input type="number" min="0" step="1" name="quantity" required>
-                    <div class="error-message" id="quantityError"></div>
+                <label>Quantity <span class="required">required</span> <span class="error-message">* Quantity must be a number greater than 0</span>
+                    <input type="number" id="uquantity" min="0" step="1" name="quantity" required>
                 </label>
 
-                <label>Price per unit
-                    <input type="number" min="0" name="price" step="0.01" required>
-                    <div class="error-message" id="priceError"></div>
+                <label>Price per unit <span class="required">required</span> <span class="error-message">* price must be greater than 0</span>
+                    <input type="number" id="uprice" min="0" name="price" step="0.01" required>
                 </label>
 
                 <fieldset>
                     <legend>Product Image</legend>
                 
-                    <label>Image Path
-                    <input type="text" name="path">
+                    <label>Image Path <span class="short-description">| The path for the img file ex:'images/photo.jpg'</span>
+                    <input type="text" id="upath" name="path">
                     </label>
                     <label>
-                        Image text
-                        <input type="text" name="alt">
+                        Image description <span class="short-description">| A short description of the image. Will display as alternative text if the image does not load.</span>
+                        <input type="text" id="ualt" name="alt">
                     </label>
-                    <label>Image source
-                        <input type="text" name="source">
+                    <label>Image source <span class="short-description">| A link or citation for where the image came from, or who created it</span>
+                        <input type="text" id="usource" name="source">
                     </label>
                 </fieldset>
             </fieldset>
@@ -70,7 +66,7 @@
                 <legend>Add Discount</legend>
 
                 <label>
-                    Product ID
+                    Product ID <span class="error-message">* empty</span>
                     <input type="text" name="discountId">
                 </label>
 
