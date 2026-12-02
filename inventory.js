@@ -55,22 +55,24 @@ function productIDValidator(event){
     }
 };
 
+function toggleError( inputEl){
+    let spanEl = inputEl.previousSibling;
+    if(spanEl.nodeName === "SPAN"){
+        spanEl.classList.toggle("hidden");
+    }
+}
+
 function productQuantityValidator(event){
     let userInput = event.target.input;
     if(isNaN(userInput) || ( (isNaN(userInput)== false) && userInput <= 0)){
-        /*display error. Quantity must be a number greater than 0 */
-        let spanEl = event.target.previousSibling;
-        if(spanEl.nodeName === "SPAN"){
-            spanEl.classList.toggle("hidden");
-        }
+        toggleError(event.target);
     }
 };
 
 function productPriceValidator(event){
     let uprice = event.target.input;
-    /*if not a number, OR is a number less than or equal to zero */
     if(isNaN(uprice) || ( !isNaN(uprice) && uprice <= 0)){
-        /*error message, price must be a number greater than 0 */
+        toggleError(event.target);
     }
 };
 
@@ -85,6 +87,6 @@ function discountValidator(event){
     /*if notNumber true, user's input is NOT a number */
     /*if notNumber is false, user's input is a number */
     if(notNumber || (!notNumber && (upercentage <= 0 || upercentage >= 100) )){
-        /*display error message. Percentage must be a number between 0 and 100. */
+        toggleError(event.target);
     }
 }
