@@ -24,7 +24,7 @@
                 <li><a href="pages/inventory.php">Inventory</a></li>
                 <li><a href="pages/documentation.html">How to Use Our Site</a></li>
             </ul>
-
+            <!-- Cart Area -->
             <div class="cartArea">
                 <p class="userCart">Your Cart: 0</p>
                 <button class="reset">Reset</button>
@@ -32,9 +32,11 @@
         </nav>
     </header>
     <main>
+
+    <!-- Sale Box -->
         <div id="sale-box">
             <img src="images/discount3.jpg"> 
-            <!-- https://unsplash.com/photos/save-up-to-50-black-friday-clip-art-sUlR4Iul-9c -->
+        
             <div class="sale-text">
                 <p>Flash Sale - Today Only</p>
                 <h2>Saving Your Money Everyday</h2>
@@ -88,34 +90,34 @@
             </div>
 
             <div class="discount">
-                <img src="images/sale1.jpg">
+                <img src="images/cpu.jpg">
                 <div>
-                    <p>SO-DIMM RAM</p>
-                    <p class="id">ID: RAM-001</p>
-                    <p class="quantity">Quantity: 10</p>
-                    <p class="price">$79 <span>$149</span></p>
+                    <p>Intel Core i7 CPU</p>
+                    <p class="id">ID: CPU-001</p>
+                    <p class="quantity">Quantity: 35</p>
+                    <p class="price">$35 <span>$99</span></p>
                     <button class="cart">Add to cart</button>
                 </div>
             </div>
 
             <div class="discount">
-                <img src="images/sale1.jpg">
+                <img src="images/gtx1080.jpg">
                 <div>
-                    <p>SO-DIMM RAM</p>
-                    <p class="id">ID: RAM-001</p>
-                    <p class="quantity">Quantity: 10</p>
-                    <p class="price">$79 <span>$149</span></p>
+                    <p>GeForce GTX 1080 GPU</p>
+                    <p class="id">ID: GPU-001</p>
+                    <p class="quantity">Quantity: 67</p>
+                    <p class="price">$299 <span>$499</span></p>
                     <button class="cart">Add to cart</button>
                 </div>
             </div>
 
             <div class="discount">
-                <img src="images/sale1.jpg">
+                <img src="images/ssd.jpg">
                 <div>
-                    <p>SO-DIMM RAM</p>
-                    <p class="id">ID: RAM-001</p>
-                    <p class="quantity">Quantity: 10</p>
-                    <p class="price">$79 <span>$149</span></p>
+                    <p>SSD Memory</p>
+                    <p class="id">ID: SSD-001</p>
+                    <p class="quantity">Quantity: 72</p>
+                    <p class="price">$129 <span>$199</span></p>
                     <button class="cart">Add to cart</button>
                 </div>
             </div>
@@ -134,10 +136,3 @@
 </body>
 </html>
 
-<!-- 
-https://unsplash.com/photos/sodimm-ram-stick-nuc3NFB_6po 
-https://unsplash.com/photos/a-black-and-white-keyboard-with-red-keys-p5rgceFiOH0
-https://unsplash.com/photos/black-logitech-corded-mouse-xo-MJALGPrI
-
-https://lucide.dev/icons/menu
--->

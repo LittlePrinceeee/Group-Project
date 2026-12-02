@@ -43,35 +43,6 @@ document.addEventListener('DOMContentLoaded', function(){
         menu.classList.toggle('open')
     }
 
-
-    let form = document.querySelector('main form');
-
-    if(form){
-        form.addEventListener('submit',checkForm);
-    }
-
-    function checkForm(event){
-        let valid = true;
-
-        form.querySelectorAll('input').forEach(function(input)){
-            let errorBox = input.document.querySelector('.error-message');
-            if(!errorBox){
-                return;
-            }
-
-            if(!input.checkValidity()){
-                errorBox.textContent = 'Invalid input';
-                valid = false;
-            }else{
-                errorBox.textContent = '';
-            }
-            
-        }
-
-        if(!valid){
-            event.preventDefault();
-        }
-    }
 });
 
 

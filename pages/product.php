@@ -19,6 +19,8 @@
                 <li><a href="inventory.php">Inventory</a></li>
                 <li><a href="documentation.html">How to Use Our Site</a></li>
             </ul>
+
+            <!-- Cart Area -->
             <div class="cartArea">
                 <p class="userCart">Your Cart: 0</p>
                 <button class="reset">Reset</button>
