@@ -42,6 +42,11 @@ span .error-message{
     font-size:smaller;
 }
 
+span .short-description{
+    color: grey;
+    font-size:smaller;
+
+}
 @media(min-width: 768px){
     form{
         width: 50%;
