@@ -40,6 +40,7 @@ function toggleError( inputEl){
 /* validation: if name empty, no submission allowed, show message */
 function productNameValidation(event){
     let userChosenName = event.target.value;
+    let pattern = /[a-zA-Z0-9]+[a-zA-Z0-9 ]*/;
     if(/*Not null, not empty string, not only spaces */){
 
     }else{
@@ -51,8 +52,8 @@ function productNameValidation(event){
 function productIDValidator(event){
     let userChosenID = event.target.value;
 
-    /* \w is a regular expression for matching a-zA-Z1-0, spaces allowed but need a digit with it*/
-    let pattern = /[a-zA-Z0-9]+[a-zA-Z0-9 ]*/;
+    /* \w is a regular expression for matching a-zA-Z1-0, no spaces*/
+    let pattern = /[a-zA-Z0-9]{4,8}/;
     if(pattern.test(userChosenID) && userChosenID.length >= 4 && userChosenID.length <= 8){
         /*correct name value, do nothing */
     }else{
