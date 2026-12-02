@@ -7,7 +7,8 @@ document.addEventListener('DOMContentLoaded', function(){
     let userID = document.getElementById("uid");
     userID.addEventListener("focus", productIDValidator);
     let userQuantity = document.getElementById("uquantity");
-
+    userQuantity.addEventListener("focus", productQuantityValidator);
+    
     let userPrice = document.getElementById("uprice");
     let userPath = document.getElementById("upath");
     let userAlt = document.getElementById("uprice");
@@ -20,8 +21,11 @@ document.addEventListener('DOMContentLoaded', function(){
 /* validation: if name empty, no submission allowed, show message */
 function productNameValidation(event){
     let userChosenName = event.target.value;
-    if(){
+    if(/*Not null, not empty string, not only spaces */){
 
+    }else{
+        /*display error message. 'Product name is empty. Must put a name */
+        /*required */
     }
 }
 
@@ -32,9 +36,16 @@ function productIDValidator(event){
         
     }else{
         /*display error */
+        /*ID must be a unique set of 4-8 digits. 
+        Can include letters and numbers. 
+        No special characters. No spaces.  
+        (required) */
     }
-    /*ID must be a unique set of 4-8 digits. 
-    Can include letters and numbers. 
-    No special characters. No spaces.  
-    (required) */
+}
+
+function productQuantityValidator(event){
+    let userInput = event.target.input;
+    if(isNaN(userInput) || ( (isNaN(userInput)== false) && userInput <= 0)){
+        /*display error. Quantity must be a number greater than 0 */
+    }
 }
