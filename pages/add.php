@@ -227,12 +227,12 @@ function formValidation($pdo){
 
                 echo "<p> New product will be created with image</p>"; /*test*/
 
-                createProduct($_POST["id"], $_POST["name"], $_POST["price"], $_POST["quantity"], $_POST["path"], $_POST["alt"], $_POST["source"]);
+                createProduct($pdo, $_POST["id"], $_POST["name"], $_POST["price"], $_POST["quantity"], $_POST["path"], $_POST["alt"], $_POST["source"]);
                 
                 echo "<p> New product HAS been created with image</p>"; /*test*/
 
             }else{ //do null for images, or do a default image
-                createProduct($_POST["id"], $_POST["name"], $_POST["price"], $_POST["quantity"], $defaultImagePath, $defaultAltText,$defaultSource);
+                createProduct($pdo, $_POST["id"], $_POST["name"], $_POST["price"], $_POST["quantity"], $defaultImagePath, $defaultAltText,$defaultSource);
                 echo "<p> New product HAS been created withOUT image</p>"; /*test*/
             }
 
@@ -249,7 +249,7 @@ function formValidation($pdo){
             $discountMatch = 'SELECT discount.productid FROM product, discount WHERE product.productid = discount.productid ORDER BY discount.dpercentage ASC';
         
             //if valid
-            createDiscount($_POST["discountId"], $_POST["percentage"]);
+            createDiscount($pdo, $_POST["discountId"], $_POST["percentage"]);
 
         //otherwise invalid, give warning that no product matching the discountId exists within the DB
         }
