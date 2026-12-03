@@ -9,9 +9,10 @@ let form = document.querySelector('form');
 
 
 let allErrorMessages = document.querySelectorAll('.error-message');
+/*make all error messages initially hidden */
 for(message in allErrorMessages){
-
     /*make error messages hidden */
+    message.classList.add("hidden");
 }
 
 document.addEventListener('DOMContentLoaded', function(){
@@ -35,14 +36,17 @@ document.addEventListener('DOMContentLoaded', function(){
     userDiscountId.addEventListener("blur", (event) =>{
         if(userDiscountId.value !== ""){ /* user has put info into discount percentage field */
             productIDValidator(event.target);
+        }else{
+            toggleError(event.target, false);
         }
-        /*do nothing */
     } );
 
 
     userDiscountPer.addEventListener("blur", (event) =>{
         if(userDiscountPer.value !== ""){ /* user has put info into discount percentage field */
             discountValidator(event.target);
+        }else{
+            toggleError(event.target, false);
         }
     });
 
@@ -56,8 +60,8 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 
 /*let errorList = document.querySelectorAll('.error-message');*/
-
-function toggleError(inputEl){
+/* showError is a boolean, true/false */
+function toggleError(inputEl, showError){
     /*let spanEl = inputEl.previousElementSibling;*/
     /*if(spanEl.nodeName === "SPAN"){
         spanEl.classList.toggle("hidden");
@@ -66,9 +70,11 @@ function toggleError(inputEl){
     //for(let error of errorList){
         if(error.parentNode === inputEl.parentNode){
 
-            /* DO error.setAttribute() or removeAttribute() 
-            instead of toggle*/
-            error.toggleAttribute("hidden");
+            if(showError){
+                error.classList.remove("hidden");
+            }else{
+                error.classList.add("hidden");
+            }
         }
     //}
 }
@@ -81,9 +87,10 @@ function productNameValidation(node){
     let pattern = /^[a-zA-Z0-9]+[a-zA-Z0-9 ]*$/;
     
     if(!pattern.test(userChosenName)){
-        toggleError(node); /*error display */
+        toggleError(node, true); /*error display */
         return false;
     }else{ /*valid*/
+        toggleError(node, false);
         return true;
     }
    
@@ -96,9 +103,10 @@ function productIDValidator(node){
     let pattern = /^[a-zA-Z0-9]{4,8}$/;
     if(pattern.test(userChosenID) && userChosenID.length >= 4 && userChosenID.length <= 8){
         /*correct name value, do nothing */
+        toggleError(node, false);
         return true;
     }else{
-        toggleError(node);
+        toggleError(node, true);
         /*display error */
         return false;
     }
@@ -107,9 +115,10 @@ function productIDValidator(node){
 function productQuantityValidator(node){
     let userInput = node.value;
     if(isNaN(userInput) || ( (isNaN(userInput)== false) && userInput <= 0)){
-        toggleError(node);
+        toggleError(node, true);
         return false;
     }else{ /* user quantity value is valid */
+        toggleError(node, false);
         return true;
     }
 };
@@ -117,9 +126,10 @@ function productQuantityValidator(node){
 function productPriceValidator(node){
     let uprice = node.value;
     if(isNaN(uprice) || ( !isNaN(uprice) && uprice <= 0)){
-        toggleError(node);
+        toggleError(node, true);
         return false;
     }else{
+        toggleError(node, false);
         return true;
     }
 };
@@ -135,9 +145,10 @@ function discountValidator(node){
     /*if notNumber true, user's input is NOT a number */
     /*if notNumber is false, user's input is a number */
     if(notNumber || (!notNumber && (upercentage <= 0 || upercentage >= 100) )){
-        toggleError(node);
+        toggleError(node, true);
         return false;
     }else{
+        toggleError(node, false);
         return true;
     }
 }
