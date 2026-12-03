@@ -111,8 +111,8 @@ function renderInstockProductDisplays($pdo){
         echo '<div class="product" > 
         <img src="'.$entry['productimage'].'" alt="'.$entry['alt'].'"> 
         <div> <p>'.$entry['productname'].'</p> 
-        <p class="quantityDisplay">'.$entry['quantity'].'</p>
-        <p class="productIdentifier"> '.$entry['productid'].'</p>
+        <p class="quantityDisplay">'.'Quantity: '.$entry['quantity'].'</p>
+        <p class="productIdentifier"> '. 'ID: '.$entry['productid'].'</p>
         <p class="price">$'.$entry['price'].'</p>
         <button class="cart">Add to cart</button> </div> </div>';
 

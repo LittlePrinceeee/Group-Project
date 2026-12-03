@@ -72,15 +72,20 @@ nav ul li{
     
     list-style-type: none;
     display: none;
+
 }
 nav ul li a{
+    display: inline-block;
     text-decoration: none;
     color: #1B2A41;
     font-size:25px;
     font-weight: 500;
+    transition: transform 0.2s ease-in-out;
 }
 
-
+nav ul li a:hover{
+    transform: scale(1.2);
+}
 
 nav p{
     color: #1B2A41;
