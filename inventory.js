@@ -156,6 +156,9 @@ function discountValidator(node){
 function formSubmitValidate(event){
     // event.preventDefault();
     /*validate required fields*/
+
+    let isValid = false;
+
     if(productNameValidation(userName) && productIDValidator(userID) && productQuantityValidator(userQuantity) && productPriceValidator(userPrice)){
         /* User info is correct, proceed to submit */
         /*write code for submit to server */
@@ -163,7 +166,8 @@ function formSubmitValidate(event){
         /* if discount field empty */
         if(userDiscountId.value.trim() === "" && userDiscountPer.value.trim() === ""){
             /* validation successful */
-            form.reset();
+            isValid = true;
+            /*form.reset();*/
         }
         /* if both discount fields are present */
         else if((userDiscountId.value.trim() !== "" && userDiscountPer.value.trim() !== "") 
@@ -172,14 +176,22 @@ function formSubmitValidate(event){
             /*check valid */
             if( productIDValidator(userDiscountId) === false || discountValidator(userDiscountPer) === false){
                 /*NOT valid */
-                event.preventDefault();
+                isValid = false;
+                /*event.preventDefault();*/
             }else if(productIDValidator(userDiscountId) === true && discountValidator(userDiscountPer) === true){
                 /* validation successful */
-                form.reset();
+                isValid = true;
+                /*form.reset();*/
             }
         }
     }else{
-        event.preventDefault();
+        isValid = false;
     }
+
+    if(isValid === false){
+        event.preventDefault();
+    }/*else{
+        form.reset();
+    }*/
 }
 
