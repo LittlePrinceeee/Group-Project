@@ -143,7 +143,7 @@ function discountValidator(node){
 }
 
 function formSubmitValidate(event){
-    
+    event.preventDefault();
     /*validate required fields*/
     if(productNameValidation(userName) && productIDValidator(userID) && productQuantityValidator(userQuantity) && productPriceValidator(userPrice)){
         /* User info is correct, proceed to submit */
@@ -155,18 +155,17 @@ function formSubmitValidate(event){
             form.reset();
         }
         /* if both discount fields are present */
-        else if(userDiscountId.value.trim() !== "" && userDiscountPer.value.trim() !== ""){
+        else if((userDiscountId.value.trim() !== "" && userDiscountPer.value.trim() !== "") 
+        || (userDiscountId.value.trim() !== "" && userDiscountPer.value.trim() === "") 
+        ||(userDiscountId.value.trim() === "" && userDiscountPer.value.trim() !== "")){
             /*check valid */
             if( productIDValidator(userDiscountId) === false || discountValidator(userDiscountPer) === false){
-                event.preventDefault();
-            }else if(productIDValidator(userDiscountId) === true || discountValidator(userDiscountPer) === true){
+                /*NOT valid */
+            }else if(productIDValidator(userDiscountId) === true && discountValidator(userDiscountPer) === true){
                 /* validation successful */
                 form.reset();
             }
         }
-        form.reset();
-    }else{
-        event.preventDefault();
     }
 }
 
