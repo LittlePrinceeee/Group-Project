@@ -10,7 +10,7 @@
 <body>
     <header>
         <nav>
-            <img src="../favicon/android-chrome-192x192.png">
+            <img src="../favicon/android-chrome-192x192.png" alt="Vinlanda Logo">
             <p>Vinlanda</p>
             <ul>
                 <li><a href="../index.php">Sales</a></li>

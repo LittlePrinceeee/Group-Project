@@ -3,41 +3,43 @@ let userName = document.getElementById("uname");
 let userID = document.getElementById("uid");
 let userQuantity = document.getElementById("uquantity");
 let userPrice = document.getElementById("uprice");
-let userDiscountId = document.querySelector('[name]="discountId"]');
-let userDiscountPer = document.querySelector('[name]="percentage"]');
+let userDiscountId = document.querySelector('[name="discountId"]');
+let userDiscountPer = document.querySelector('[name="percentage"]');
 let form = document.querySelector('form');
 
 document.addEventListener('DOMContentLoaded', function(){
 
-    userName.addEventListener("focus", (event)=>{
+    userName.addEventListener("blur", (event)=>{
         productNameValidation(event.target);
     });
     
-    userID.addEventListener("focus", (event)=>{
+    userID.addEventListener("blur", (event)=>{
         productIDValidator(event.target);
     });
     
     
-    userQuantity.addEventListener("focus", (event) =>{
+    userQuantity.addEventListener("blur", (event) =>{
         productQuantityValidator(event.target);
     });
 
-    userPrice.addEventListener("focus", (e)=> {productPriceValidator(e);});
+    userPrice.addEventListener("blur", (e)=> {productPriceValidator(e);});
     
     /* uses productIDValidator Function */
-    userDiscountId.addEventListener("focus", (event) =>{
+    userDiscountId.addEventListener("blur", (event) =>{
         productIDValidator(event.target);
     } );
 
 
-    userDiscountPer.addEventListener("focus", (event) =>{
+    userDiscountPer.addEventListener("blur", (event) =>{
         discountValidator(event.target);
     });
 
     /*event listener for submit event */
 
     
-    form.addEventListener("submit", formSubmitValidate);
+    form.addEventListener("submit", (event)=>{
+        formSubmitValidate(event);
+    });
 
 });
 
@@ -51,6 +53,8 @@ function toggleError(inputEl){
     let error = inputEl.parentNode.querySelector('.error-message');
     //for(let error of errorList){
         if(error.parentNode === inputEl.parentNode){
+            /* DO error.setAttribute() or removeAttribute() 
+            instead of toggle*/
             error.toggleAttribute("hidden");
         }
     //}
@@ -61,7 +65,7 @@ function toggleError(inputEl){
 function productNameValidation(node){
     let userChosenName = node.value;
     /*Not null, not empty string, not only spaces */
-    let pattern = /[a-zA-Z0-9]+[a-zA-Z0-9 ]*/;
+    let pattern = /^[a-zA-Z0-9]+[a-zA-Z0-9 ]*$/;
     
     if(!pattern.test(userChosenName)){
         toggleError(node); /*error display */
@@ -76,7 +80,7 @@ function productIDValidator(node){
     let userChosenID = node.value;
 
     /* \w is a regular expression for matching a-zA-Z1-0, no spaces*/
-    let pattern = /[a-zA-Z0-9]{4,8}/;
+    let pattern = /^[a-zA-Z0-9]{4,8}$/;
     if(pattern.test(userChosenID) && userChosenID.length >= 4 && userChosenID.length <= 8){
         /*correct name value, do nothing */
         return true;
@@ -125,8 +129,8 @@ function discountValidator(node){
     }
 }
 
-function formSubmitValidate(){
-    e.preventDefault();
+function formSubmitValidate(event){
+    event.preventDefault();
     /*validate required fields*/
     if(productNameValidation(userName) && productIDValidator(userID) && productQuantityValidator(userQuantity) && productPriceValidator(userPrice)){
         /* User info is correct, proceed to submit */
