@@ -10,7 +10,7 @@ let form = document.querySelector('form');
 
 let allErrorMessages = document.querySelectorAll('.error-message');
 /*make all error messages initially hidden */
-for(message in allErrorMessages){
+for(message of allErrorMessages){
     /*make error messages hidden */
     message.classList.add("hidden");
 }
