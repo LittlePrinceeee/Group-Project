@@ -14,8 +14,8 @@
 <body>
     <header>
         <nav>
-            <img src="images/menu.svg" class="hamburger">
-            <img src="favicon/android-chrome-192x192.png">
+            <img src="images/menu.svg" class="hamburger" alt="Menu">
+            <img src="favicon/android-chrome-192x192.png" alt="Logo" >
             <p>Vinlanda</p> 
             
             <ul>
@@ -35,7 +35,7 @@
 
     <!-- Sale Box -->
         <div id="sale-box">
-            <img src="images/discount3.jpg"> 
+            <img src="images/discount3.jpg" alt="Sale Image"> 
         
             <div class="sale-text">
                 <p>Flash Sale - Today Only</p>
@@ -48,7 +48,7 @@
         </div>
       
 
-        <h2>Today's Discount</h2>
+        <h1>Today's Discount</h1>
 
         <?php include 'pages/add.php';
                 renderDiscountProductDisplays($pdo);
@@ -57,7 +57,7 @@
         <div class = "discount-box">
             
             <div class="discount">
-                <img src="images/sale1.jpg">
+                <img src="images/sale1.jpg" alt="SO-DIMM RAM">
                 <div>
                     <p>SO-DIMM RAM</p>
                     <p class="id">ID: RAM-001</p>
@@ -68,29 +68,29 @@
             </div>
 
             <div class="discount">
-                <img src="images/keyboard.jpg">
+                <img src="images/keyboard.jpg" alt="Mechanical Keyboard">
                 <div>
                     <p>Mechanical Keyboard</p>
                     <p class="id">ID: KB-001</p>
                     <p class="quantity">Quantity: 10</p>
-                    <p class="price">$79 <span>$149</span></p>
+                    <p class="price">$59 <span>$119</span></p>
                     <button class="cart">Add to cart</button>
                 </div>
             </div>
 
             <div class="discount">
-                <img src="images/logitechmouse.jpg">
+                <img src="images/logitechmouse.jpg" alt="Logitech Mouse">
                 <div>
                     <p>Logitech Mouse</p>
                     <p class="id">ID: MOUSE-001</p>
                     <p class="quantity">Quantity: 10</p>
-                    <p class="price">$79 <span>$149</span></p>
+                    <p class="price">$49 <span>$99</span></p>
                     <button class="cart">Add to cart</button>
                 </div>
             </div>
 
             <div class="discount">
-                <img src="images/cpu.jpg">
+                <img src="images/cpu.jpg" alt="Intel Core i7 CPU">
                 <div>
                     <p>Intel Core i7 CPU</p>
                     <p class="id">ID: CPU-001</p>
@@ -101,7 +101,7 @@
             </div>
 
             <div class="discount">
-                <img src="images/gtx1080.jpg">
+                <img src="images/gtx1080.jpg" alt="GeForce GTX 1080 GPU">
                 <div>
                     <p>GeForce GTX 1080 GPU</p>
                     <p class="id">ID: GPU-001</p>
@@ -112,7 +112,7 @@
             </div>
 
             <div class="discount">
-                <img src="images/ssd.jpg">
+                <img src="images/ssd.jpg" alt="SSD Memory">
                 <div>
                     <p>SSD Memory</p>
                     <p class="id">ID: SSD-001</p>
