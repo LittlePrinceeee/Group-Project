@@ -157,7 +157,7 @@ function formSubmitValidate(event){
     /*event.preventDefault();*/
     /*validate required fields*/
 
-    let isValid = true;
+    let isValid = false;
 
     if(productNameValidation(userName) && productIDValidator(userID) && productQuantityValidator(userQuantity) && productPriceValidator(userPrice)){
         /* User info is correct, proceed to submit */
@@ -184,6 +184,8 @@ function formSubmitValidate(event){
                 /*form.reset();*/
             }
         }
+    }else{
+        isValid = false;
     }
 
     if(isValid === false){
