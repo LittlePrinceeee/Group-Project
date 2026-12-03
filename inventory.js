@@ -30,22 +30,34 @@ document.addEventListener('DOMContentLoaded', function(){
 
 });
 
-function toggleError( inputEl){
-    let spanEl = inputEl.previousSibling;
-    if(spanEl.nodeName === "SPAN"){
+/*let errorList = document.querySelectorAll('.error-message');*/
+
+function toggleError(inputEl){
+    /*let spanEl = inputEl.previousElementSibling;*/
+    /*if(spanEl.nodeName === "SPAN"){
         spanEl.classList.toggle("hidden");
-    }
+    }*/
+    let error = inputEl.parentNode.querySelector('.error-message');
+    //for(let error of errorList){
+        if(error.parentNode === inputEl.parentNode){
+            error.toggleAttribute("hidden");
+        }
+    //}
 }
+
+
 
 /* validation: if name empty, no submission allowed, show message */
 function productNameValidation(event){
     let userChosenName = event.target.value;
     let pattern = /[a-zA-Z0-9]+[a-zA-Z0-9 ]*/;
+    
     if(/*Not null, not empty string, not only spaces */){
 
     }else{
         /*display error message. 'Product name is empty. Must put a name */
         /*required */
+        toggleError(event.target);
     }
 };
 
