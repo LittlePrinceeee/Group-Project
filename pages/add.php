@@ -1,12 +1,12 @@
 <?php
 
 $defaultImagePath = 'https://unsplash.com/photos/sodimm-ram-stick-nuc3NFB_6po';
-$defaultAltText = 'default image';
+$defaultAltText = 'RAM product image';
 $defaultSource = 'https://unsplash.com/photos/sodimm-ram-stick-nuc3NFB_6po';
-
 
 $pdo = connect_database();
 createTables($pdo);
+formValidation($pdo);
 
 /* Connects to the DB */
 function connect_database(){
@@ -170,17 +170,7 @@ function renderDiscountProductDisplays($pdo){
 function createNewItemDisplay(){
 
 }
-/* Checks if a product with the same id already exists in the Products Table, DB */
-/* productID */
-function checkItemAlreadyExists($productID){
 
-}
-
-/* Checks if the product already has a listed discount in the Discounts table, DB*/
-/* productID */
-function checkDiscountExistsForItem($pdo, $productID){
-
-}
 /*$pdo: the PDO object that creates the db connection */
 /*pID is the product ID */
 /*newQuantity is the new value for the quantity */
@@ -219,6 +209,9 @@ function updatePrice($pdo, $pID, $userPrice){
 
 /*$pdo: the PDO object that creates the db connection */
 function formValidation($pdo){
+    global $defaultImagePath;
+    global $defaultAltText;
+    global $defaultSource;
 
     if ($_SERVER["REQUEST_METHOD"] == "POST"){
 
@@ -229,7 +222,7 @@ function formValidation($pdo){
             /*if(checkDiscountExistsForItem()){
             }*/
             //if a image is given
-            if(isset($_POST["path"]) && isset($_POST["alt"]) && isset($_POST["source"])){
+            if(!empty(trim($_POST["path"])) && isset($_POST["alt"]) && isset($_POST["source"])){
                 // put image in item entry
 
                 echo "<p> New product will be created with image</p>"; /*test*/
