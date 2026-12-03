@@ -178,6 +178,8 @@ function formSubmitValidate(event){
                 form.reset();
             }
         }
+    }else{
+        event.preventDefault();
     }
 }
 

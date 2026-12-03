@@ -1,12 +1,12 @@
 <?php
 
 $defaultImagePath = 'https://unsplash.com/photos/sodimm-ram-stick-nuc3NFB_6po';
-$defaultAltText = 'default image';
+$defaultAltText = 'RAM product image';
 $defaultSource = 'https://unsplash.com/photos/sodimm-ram-stick-nuc3NFB_6po';
-
 
 $pdo = connect_database();
 createTables($pdo);
+formValidation($pdo);
 
 /* Connects to the DB */
 function connect_database(){
@@ -170,17 +170,7 @@ function renderDiscountProductDisplays($pdo){
 function createNewItemDisplay(){
 
 }
-/* Checks if a product with the same id already exists in the Products Table, DB */
-/* productID */
-function checkItemAlreadyExists($productID){
 
-}
-
-/* Checks if the product already has a listed discount in the Discounts table, DB*/
-/* productID */
-function checkDiscountExistsForItem($pdo, $productID){
-
-}
 /*$pdo: the PDO object that creates the db connection */
 /*pID is the product ID */
 /*newQuantity is the new value for the quantity */
@@ -219,6 +209,9 @@ function updatePrice($pdo, $pID, $userPrice){
 
 /*$pdo: the PDO object that creates the db connection */
 function formValidation($pdo){
+    global $defaultImagePath;
+    global $defaultAltText;
+    global $defaultSource;
 
     if ($_SERVER["REQUEST_METHOD"] == "POST"){
 
@@ -229,17 +222,17 @@ function formValidation($pdo){
             /*if(checkDiscountExistsForItem()){
             }*/
             //if a image is given
-            if(isset($_POST["path"]) && isset($_POST["alt"]) && isset($_POST["source"])){
+            if(!empty(trim($_POST["path"])) && isset($_POST["alt"]) && isset($_POST["source"])){
                 // put image in item entry
 
                 echo "<p> New product will be created with image</p>"; /*test*/
 
-                createProduct($_POST["id"], $_POST["name"], $_POST["price"], $_POST["quantity"], $_POST["path"], $_POST["alt"], $_POST["source"]);
+                createProduct($pdo, $_POST["id"], $_POST["name"], $_POST["price"], $_POST["quantity"], $_POST["path"], $_POST["alt"], $_POST["source"]);
                 
                 echo "<p> New product HAS been created with image</p>"; /*test*/
 
             }else{ //do null for images, or do a default image
-                createProduct($_POST["id"], $_POST["name"], $_POST["price"], $_POST["quantity"], $defaultImagePath, $defaultAltText,$defaultSource);
+                createProduct($pdo, $_POST["id"], $_POST["name"], $_POST["price"], $_POST["quantity"], $defaultImagePath, $defaultAltText,$defaultSource);
                 echo "<p> New product HAS been created withOUT image</p>"; /*test*/
             }
 
@@ -256,7 +249,7 @@ function formValidation($pdo){
             $discountMatch = 'SELECT discount.productid FROM product, discount WHERE product.productid = discount.productid ORDER BY discount.dpercentage ASC';
         
             //if valid
-            createDiscount($_POST["discountId"], $_POST["percentage"]);
+            createDiscount($pdo, $_POST["discountId"], $_POST["percentage"]);
 
         //otherwise invalid, give warning that no product matching the discountId exists within the DB
         }
