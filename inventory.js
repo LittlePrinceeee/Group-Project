@@ -10,7 +10,7 @@ let form = document.querySelector('form');
 
 let allErrorMessages = document.querySelectorAll('.error-message');
 /*make all error messages initially hidden */
-for(message in allErrorMessages){
+for(const message of allErrorMessages){
     /*make error messages hidden */
     message.classList.add("hidden");
 }
@@ -154,7 +154,7 @@ function discountValidator(node){
 }
 
 function formSubmitValidate(event){
-    event.preventDefault();
+    // event.preventDefault();
     /*validate required fields*/
     if(productNameValidation(userName) && productIDValidator(userID) && productQuantityValidator(userQuantity) && productPriceValidator(userPrice)){
         /* User info is correct, proceed to submit */
@@ -172,6 +172,7 @@ function formSubmitValidate(event){
             /*check valid */
             if( productIDValidator(userDiscountId) === false || discountValidator(userDiscountPer) === false){
                 /*NOT valid */
+                event.preventDefault();
             }else if(productIDValidator(userDiscountId) === true && discountValidator(userDiscountPer) === true){
                 /* validation successful */
                 form.reset();

@@ -123,13 +123,11 @@
             </div>
 
            
-
-            
         </div>
     </main>
 
     <footer>
-        <h2>Vinlanda</h2>
+        <p>Vinlanda</p>
         <p>Strong Computer. Strong Discount</p>
         <p>&copy; 2026 Vinlanda. All rights reserved.</p>
     </footer>
