@@ -27,7 +27,7 @@
     <main>
         <h1>Inventory</h1>
         <!-- add PHP action -->
-        <form method="post" action="add.php">
+        <form method="post" action="add.php" nonvalidate>
             <fieldset>
                 <legend>Add an Product</legend>
                 <label>Product Name  <span class="required">required</span> <span class="error-message">* empty</span>

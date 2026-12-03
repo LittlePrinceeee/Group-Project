@@ -7,6 +7,13 @@ let userDiscountId = document.querySelector('[name="discountId"]');
 let userDiscountPer = document.querySelector('[name="percentage"]');
 let form = document.querySelector('form');
 
+
+let allErrorMessages = document.querySelectorAll('.error-message');
+for(message in allErrorMessages){
+
+    /*make error messages hidden */
+}
+
 document.addEventListener('DOMContentLoaded', function(){
 
     userName.addEventListener("blur", (event)=>{
@@ -22,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function(){
         productQuantityValidator(event.target);
     });
 
-    userPrice.addEventListener("blur", (e)=> {productPriceValidator(e);});
+    userPrice.addEventListener("blur", (e)=> {productPriceValidator(e.target);});
     
     /* uses productIDValidator Function */
     userDiscountId.addEventListener("blur", (event) =>{
@@ -53,6 +60,7 @@ function toggleError(inputEl){
     let error = inputEl.parentNode.querySelector('.error-message');
     //for(let error of errorList){
         if(error.parentNode === inputEl.parentNode){
+
             /* DO error.setAttribute() or removeAttribute() 
             instead of toggle*/
             error.toggleAttribute("hidden");
@@ -130,11 +138,29 @@ function discountValidator(node){
 }
 
 function formSubmitValidate(event){
-    event.preventDefault();
+    
     /*validate required fields*/
     if(productNameValidation(userName) && productIDValidator(userID) && productQuantityValidator(userQuantity) && productPriceValidator(userPrice)){
         /* User info is correct, proceed to submit */
         /*write code for submit to server */
+
+        /* if discount field empty */
+        if(userDiscountId.value.trim() === "" && userDiscountPer.value.trim() === ""){
+            form.reset();
+        }
+        /* if both discount fields are present */
+        else if(userDiscountId.value.trim() !== "" && userDiscountPer.value.trim() !== ""){
+            /*check valid */
+            productIDValidator(userDiscountId);
+            discountValidator(userDiscountPer);
+
+            event.preventDefault();
+        }
+        /* if one discount field is present */
+        if(productIDValidator(userDiscountId) && discountValidator(userDiscountPer)){
+
+        }
+        form.reset();
     }
     
 
