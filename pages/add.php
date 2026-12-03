@@ -72,16 +72,6 @@ function createProduct($pdo, $i, $n, $p, $q, $path, $a, $s){
     $statement->bindValue(':productSource', $s);
 
     $statement->execute();
-
-
-    /*productid
-        productname
-        price 
-        quantity
-        productimage 
-        alt 
-        source */
-
 }
 /*$pdo: the PDO object that creates the db connection */
 /*$i : the product id 
@@ -218,9 +208,7 @@ function formValidation($pdo){
      /* check that form is filled with required info to create product*/
         if( isset($_POST["name"]) && isset($_POST["id"]) && isset($_POST["quantity"]) && isset($_POST["price"])){
             
-            //check item entry does not already exist
-            /*if(checkDiscountExistsForItem()){
-            }*/
+        try{
             //if a image is given
             if(!empty(trim($_POST["path"])) && isset($_POST["alt"]) && isset($_POST["source"])){
                 // put image in item entry
@@ -238,19 +226,34 @@ function formValidation($pdo){
 
 
             //check if discount field is filled in
-            if(isset($_POST["percentage"])){
-
+            if(isset($_POST["discountId"]) && isset($_POST["percentage"])){
+                try{
+                $newUserID = $_POST["discountId"];
+                $discountMatch = 'SELECT discount.productid FROM product, discount WHERE product.productid = discount.productid ORDER BY discount.dpercentage ASC';
+                createDiscount($pdo, $_POST["discountId"], $_POST["percentage"]);
+                }catch(PDOException $e){
+                    echo "<p>ERROR failed to create discount entry in DB </p>"; /*test*/
+        
+                }
+        //otherwise inval
             }
 
+        }catch(PDOException $e){
+            echo "<p>ERROR failed to create product entry in DB </p>"; /*test*/
+        }
         //check if ONLY discount info is filled in
         }else if(isset($_POST["discountId"]) && isset($_POST["percentage"])){
         //check if discountId already exists in database
+            try{
             $newUserID = $_POST["discountId"];
             $discountMatch = 'SELECT discount.productid FROM product, discount WHERE product.productid = discount.productid ORDER BY discount.dpercentage ASC';
         
             //if valid
             createDiscount($pdo, $_POST["discountId"], $_POST["percentage"]);
-
+            }catch(PDOException $e){
+                echo "<p>ERROR failed to create discount entry in DB </p>"; /*test*/
+    
+            }
         //otherwise invalid, give warning that no product matching the discountId exists within the DB
         }
     }
