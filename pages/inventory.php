@@ -13,8 +13,9 @@
 <body>
     <header>
         <nav>
+
             <img src="../images/menu.svg" class="hamburger">
-            <img src="../favicon/android-chrome-192x192.png">
+            <img src="../favicon/android-chrome-192x192.png" alt="Vinlanda Logo">
             <p>Vinlanda</p>
             <ul>
                 <li><a href="../index.php">Sales</a></li>
@@ -28,7 +29,7 @@
     <main>
         <h1>Inventory</h1>
         <!-- add PHP action -->
-        <form method="post" action="add.php">
+        <form method="post" action="add.php" nonvalidate>
             <fieldset>
                 <legend>Add an Product</legend>
                 <label>Product Name  <span class="required">required</span> <span class="error-message">* empty</span>
@@ -42,12 +43,12 @@
                 </label>
 
                 <label>Quantity <span class="required">required</span> <span class="error-message">* Quantity must be a number greater than 0</span>
-                    <input type="number" id="uquantity" min="0" step="1" name="quantity" required>
+                    <input type="number" id="uquantity" min="1" step="1" name="quantity" required>
                     <div class="error-message" id="quantityError"></div>
                 </label>
 
                 <label>Price per unit <span class="required">required</span> <span class="error-message">* price must be greater than 0</span>
-                    <input type="number" id="uprice" min="0" name="price" step="0.01" required>
+                    <input type="number" id="uprice" min="0.01" name="price" step="0.01" required>
                     <div class="error-message" id="priceError"></div>
                 </label>
 
@@ -76,8 +77,8 @@
                 </label>
 
                 <label>
-                    Percentage Discounted
-                    <input type="number" max="100" min="0.15" name="percentage">
+                    Percentage Discounted <span class="short-description">| A number between 100 and 0</span><span class="error-message">* wrong number given</span>
+                    <input type="number" max="100" min="1" step="1" name="percentage">
                 </label>
 
             </fieldset>
