@@ -50,15 +50,13 @@ function toggleError(inputEl){
 /* validation: if name empty, no submission allowed, show message */
 function productNameValidation(event){
     let userChosenName = event.target.value;
+    /*Not null, not empty string, not only spaces */
     let pattern = /[a-zA-Z0-9]+[a-zA-Z0-9 ]*/;
     
-    if(/*Not null, not empty string, not only spaces */){
-
-    }else{
-        /*display error message. 'Product name is empty. Must put a name */
-        /*required */
-        toggleError(event.target);
+    if(!pattern.test(userChosenName)){
+        toggleError(event.target); /*error display */
     }
+   
 };
 
 function productIDValidator(event){
@@ -71,10 +69,6 @@ function productIDValidator(event){
     }else{
         toggleError(event.target);
         /*display error */
-        /*ID must be a unique set of 4-8 digits. 
-        Can include letters and numbers. 
-        No special characters. No spaces.  
-        (required) */
     }
 };
 
