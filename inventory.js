@@ -33,12 +33,17 @@ document.addEventListener('DOMContentLoaded', function(){
     
     /* uses productIDValidator Function */
     userDiscountId.addEventListener("blur", (event) =>{
-        productIDValidator(event.target);
+        if(userDiscountId.value !== ""){ /* user has put info into discount percentage field */
+            productIDValidator(event.target);
+        }
+        /*do nothing */
     } );
 
 
     userDiscountPer.addEventListener("blur", (event) =>{
-        discountValidator(event.target);
+        if(userDiscountPer.value !== ""){ /* user has put info into discount percentage field */
+            discountValidator(event.target);
+        }
     });
 
     /*event listener for submit event */
@@ -146,30 +151,22 @@ function formSubmitValidate(event){
 
         /* if discount field empty */
         if(userDiscountId.value.trim() === "" && userDiscountPer.value.trim() === ""){
+            /* validation successful */
             form.reset();
         }
         /* if both discount fields are present */
         else if(userDiscountId.value.trim() !== "" && userDiscountPer.value.trim() !== ""){
             /*check valid */
-            productIDValidator(userDiscountId);
-            discountValidator(userDiscountPer);
-
-            event.preventDefault();
-        }
-        /* if one discount field is present */
-        if(productIDValidator(userDiscountId) && discountValidator(userDiscountPer)){
-
+            if( productIDValidator(userDiscountId) === false || discountValidator(userDiscountPer) === false){
+                event.preventDefault();
+            }else if(productIDValidator(userDiscountId) === true || discountValidator(userDiscountPer) === true){
+                /* validation successful */
+                form.reset();
+            }
         }
         form.reset();
+    }else{
+        event.preventDefault();
     }
-    
-
-    /* validate user Discount info */
-    
-    /* if empty, submit to server */
-    /* if both filled, check validation */
-    /* if one filled, don't submit, do error */
-    productIDValidator(userDiscountId);
-    discountValidator(userDiscountPer);
 }
 
