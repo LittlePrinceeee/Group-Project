@@ -24,18 +24,75 @@
     </header>
     <main>
         <div>
+            <p>Created by Maja Irwin and Hoang Nguyen</p>
+        
             <h1>How to Use Our Site</h1>
-            <p>Welcome to our site! Here's a quick guide on how to navigate and use the features:</p>
+            <p>Welcome to our Vinlanda! Here's a quick guide on how to navigate and use the features:</p>
             <ul>
-                <li><strong>Sales:</strong> View current sales and purchase history.</li>
-                <li><strong>Product:</strong> Browse and search for products.</li>
-                <li><strong>Inventory:</strong> Check stock levels and manage inventory.</li>
+                <li><strong>Sales:</strong> View the current products that are on sale</li>
+                <li><strong>Product:</strong> Browse all our products.</li>
+                <li><strong>Inventory:</strong> Add stock to the store inventory by using the form</li>
                 <li><strong>Documentation:</strong> Access this help section at any time.</li>
             </ul>
+
+
+            <h2>About our site</h2>
+            <p>This site was created from the perspective of a shop owner or manager. On the Inventory page a shop ower can add products and discounts through the form. The new products and discounts will be added to the site's database. On the Product page and Sale page the new products and discounted products will be displayed.</p>
+        
+            <h2>Add new products with the form</h2>
+            <p>Use the form on the Inventory page to add a product to the store. The product info you put in the form will be displayed on either the Product page or the Sale page. A user must enter the product name, id, quantity, and price into the form in order to create a new product. There is an image section of the form that is optional. It includes input fields for an image path, description and a source. There is also a discount section that is optional, with fields for the product id and the percentage discount (A value between 0 and 100).</p>
+            <p>For the discount section we had wanted to create the form so that the user could create either a product, a discount, or both. We were not able to complete this functionallity in time for the submission. Currently the form can only create a new product, or a new product with a discount.</p>
+
+            <h3>Form validation</h3>
+            <p>There is both server side validation and client side validation</p>
+            
+            <h2>Database</h2>
+            <p>Our database has a 'Product' table with values</p>
+            <ul>
+                <li> productid TEXT PRIMARY KEY, </li>
+                <li>productname TEXT NOT NULL,</li>
+                <li>price NUMERIC,</li>
+                <li>quantity INT,</li>
+                <li>productimage TEXT,</li>
+                <li>alt TEXT,</li>
+                <li>source TEXT</li>
+
+            </ul>
+            <p>And a 'Discount' table with values</p>
+            <ul>
+                <li>productid TEXT,</li>
+                <li>dpercentage INT,</li>
+            </ul>
+        
         </div>
 
         <div>
-            <h2>The Source That We Used for Project</h2>
+            <h2>Animation</h2>
+            <p>Our animation is the background image moving</p>
+            <p>@keyframes bgmove</p>
+
+            <h2>Transition</h2>
+            <p>???</p>
+
+        </div>
+
+        <div>
+            <h2>Files breakdown</h2>
+            <p>index.php: is the Sale page. Uses php functions from add.php</p>
+            <p>inventory.php: has the html for the inventory form</p>
+            <p>product.php: page that displays products, using html and php to display products with info from the database</p>
+            <p>documentation.html: html for this documentation page</p>
+            <p>add.php: has code for connecting to the SQLite database, create tables, entries, and do form validation</p>
+        </div>
+
+        <div>
+            <h2>Ideas for the Future</h2>
+            <p>We could add a To Cart feature, and include a table in the database that keeps track of a customer's order</p>
+        </div>
+
+        <div>
+            <h2>h2>The Source That We Used for Project</h2>
+            <h3>Images</h3>
             <a href="https://unsplash.com/photos/save-up-to-50-black-friday-clip-art-sUlR4Iul-9c" target="_blank">https://unsplash.com/photos/save-up-to-50-black-friday-clip-art-sUlR4Iul-9c</a> <br>
             <a href="https://unsplash.com/photos/sodimm-ram-stick-nuc3NFB_6po" target="_blank">https://unsplash.com/photos/sodimm-ram-stick-nuc3NFB_6po</a> <br>
             <a href="https://unsplash.com/photos/a-black-and-white-keyboard-with-red-keys-p5rgceFiOH0" target="_blank">https://unsplash.com/photos/a-black-and-white-keyboard-with-red-keys-p5rgceFiOH0</a> <br>
@@ -46,6 +103,11 @@
             <a href="https://unsplash.com/photos/a-close-up-of-a-laptop-on-a-table-Uo6ZI3G_BDs" target="_blank">https://unsplash.com/photos/a-close-up-of-a-laptop-on-a-table-Uo6ZI3G_BDs</a> <br>
             <a href="https://unsplash.com/photos/pink-keyboard-mouse-and-laptop-on-a-desk-wooCKDSO24U" target="_blank">https://unsplash.com/photos/pink-keyboard-mouse-and-laptop-on-a-desk-wooCKDSO24U</a> <br>
             <a href="https://unsplash.com/photos/silver-and-white-computer-keyboard-PXaQXThG1FY" target="_blank">https://unsplash.com/photos/silver-and-white-computer-keyboard-PXaQXThG1FY</a> <br>
+        
+            <h3>Logo</h3>
+            <p>The Vinlanda Logo was created using <a href="canva.com">Canva.com</a></p>
+        
+        
         </div>
     </main>
     <footer>
