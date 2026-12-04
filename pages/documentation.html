@@ -27,7 +27,7 @@
             <p>Created by Maja Irwin and Hoang Nguyen</p>
         
             <h1>How to Use Our Site</h1>
-            <p>Welcome to our Vinlanda! Here's a quick guide on how to navigate and use the features:</p>
+            <p>Welcome to our site! Here's a quick guide on how to navigate and use the features:</p>
             <ul>
                 <li><strong>Sales:</strong> View the current products that are on sale</li>
                 <li><strong>Product:</strong> Browse all our products.</li>
@@ -41,10 +41,10 @@
         
             <h2>Add new products with the form</h2>
             <p>Use the form on the Inventory page to add a product to the store. The product info you put in the form will be displayed on either the Product page or the Sale page. A user must enter the product name, id, quantity, and price into the form in order to create a new product. There is an image section of the form that is optional. It includes input fields for an image path, description and a source. There is also a discount section that is optional, with fields for the product id and the percentage discount (A value between 0 and 100).</p>
-            <p>For the discount section we had wanted to create the form so that the user could create either a product, a discount, or both. We were not able to complete this functionallity in time for the submission. Currently the form can only create a new product, or a new product with a discount.</p>
+            <p>Initially we had wanted to create the form so that the user could create either a product, a discount, or both. We were not able to complete this functionallity in time for the submission. Currently the form can only create a new product, or a new product with a discount.</p>
 
             <h3>Form validation</h3>
-            <p>There is both server side validation and client side validation</p>
+            <p>There is both server side validation and client side validation, which can be seen in files inventory.php, inventory.js, and add.php. </p>
             
             <h2>Database</h2>
             <p>Our database has a 'Product' table with values</p>
@@ -63,16 +63,17 @@
                 <li>productid TEXT,</li>
                 <li>dpercentage INT,</li>
             </ul>
+
+            <p>Our selection query is for products that also have a discount. These products are displayed on the Sales page (index.php).</p>
         
         </div>
 
         <div>
             <h2>Animation</h2>
-            <p>Our animation is the background image moving</p>
-            <p>@keyframes bgmove</p>
+            <p>In base.css there is the animation @keyframes bgmove. It makes the background image slowly move.</p>
 
             <h2>Transition</h2>
-            <p>???</p>
+            <p>In base.css, nav ul li a. The transition makes the navigation links scale larger when the user hovers over them.</p>
 
         </div>
 
@@ -87,7 +88,8 @@
 
         <div>
             <h2>Ideas for the Future</h2>
-            <p>We could add a To Cart feature, and include a table in the database that keeps track of a customer's order</p>
+            <p>We could add a To Cart feature, and include a table in the database that keeps track of a customer's order.</p>
+            <p>Seperate the product creation and discount creation into two forms instead of one.</p>
         </div>
 
         <div>
