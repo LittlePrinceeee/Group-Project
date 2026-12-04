@@ -14,7 +14,7 @@
 <body>
     <header>
         <nav>
-            <img src="images/menu.svg" class="hamburger" alt="Menu">
+            <img src="images/menu.svg" alt="menu" class="hamburger" alt="Menu">
             <img src="favicon/android-chrome-192x192.png" alt="Logo" >
             <p>Vinlanda</p> 
             
